@@ -1,0 +1,11 @@
+[plugin]
+name = "base64-tool"
+version = "1.0.0"
+description = "Encode and decode Base64 strings"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "base64-tool"
+description = "Encode text to Base64 or decode Base64 to text"
+binary = "base64-tool"

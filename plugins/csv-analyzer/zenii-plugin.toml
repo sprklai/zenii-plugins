@@ -1,0 +1,14 @@
+[plugin]
+name = "csv-analyzer"
+version = "1.0.0"
+description = "Analyze CSV files: statistics, preview, describe columns, and filter rows"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "csv-analyzer"
+description = "Analyze CSV files with statistics, preview, column descriptions, and filtering"
+binary = "csv-analyzer.py"
+
+[tools.permissions]
+filesystem = ["*"]

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>RegexTester</RootNamespace>
+    <AssemblyName>regex-tester</AssemblyName>
+  </PropertyGroup>
+</Project>

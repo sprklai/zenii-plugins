@@ -1,0 +1,11 @@
+[plugin]
+name = "json-formatter"
+version = "1.0.0"
+description = "Format, minify, and validate JSON data"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "json-formatter"
+description = "Format, minify, or validate JSON strings"
+binary = "json-formatter.js"

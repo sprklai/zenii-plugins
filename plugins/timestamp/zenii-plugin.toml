@@ -1,0 +1,11 @@
+[plugin]
+name = "timestamp"
+version = "1.0.0"
+description = "Convert between epoch, ISO 8601, RFC 2822, and human-readable timestamps"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "timestamp"
+description = "Convert timestamps between formats: epoch, ISO 8601, RFC 2822, and human-readable"
+binary = "timestamp.js"

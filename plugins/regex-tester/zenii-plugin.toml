@@ -1,0 +1,16 @@
+[plugin]
+name = "regex-tester"
+version = "1.0.0"
+description = "Test regular expressions with match, find_all, and replace operations"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "regex-tester"
+description = "Test regular expressions: match, find all matches, or replace patterns"
+binary = "bin/Release/net8.0/regex-tester"
+
+[config.default_timeout_ms]
+type = "int"
+default = 5000
+description = "Regex execution timeout in milliseconds (prevents ReDoS)"

@@ -1,0 +1,11 @@
+[plugin]
+name = "uuid-gen"
+version = "1.0.0"
+description = "Generate UUID v4 identifiers"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "uuid-gen"
+description = "Generate one or more UUID v4 identifiers"
+binary = "uuid-gen.sh"

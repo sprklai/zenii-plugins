@@ -1,0 +1,110 @@
+name: Validate Plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-interpreted:
+    name: Validate Interpreted Plugins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Make scripts executable
+        run: |
+          chmod +x scripts/validate-plugin.sh
+          chmod +x plugins/uuid-gen/uuid-gen.sh
+          chmod +x plugins/word-count/word-count.py
+          chmod +x plugins/json-formatter/json-formatter.js
+          chmod +x plugins/timestamp/timestamp.js
+          chmod +x plugins/csv-analyzer/csv-analyzer.py
+          chmod +x plugins/color-converter/color-converter.rb
+
+      - name: Validate uuid-gen
+        run: ./scripts/validate-plugin.sh plugins/uuid-gen/uuid-gen.sh
+
+      - name: Validate word-count
+        run: ./scripts/validate-plugin.sh plugins/word-count/word-count.py
+
+      - name: Validate json-formatter
+        run: ./scripts/validate-plugin.sh plugins/json-formatter/json-formatter.js
+
+      - name: Validate timestamp
+        run: ./scripts/validate-plugin.sh plugins/timestamp/timestamp.js
+
+      - name: Validate csv-analyzer
+        run: ./scripts/validate-plugin.sh plugins/csv-analyzer/csv-analyzer.py
+
+      - name: Validate color-converter
+        run: ./scripts/validate-plugin.sh plugins/color-converter/color-converter.rb
+
+  validate-compiled:
+    name: Validate Compiled Plugins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install C++ toolchain
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Make scripts executable
+        run: chmod +x scripts/validate-plugin.sh plugins/*/build.sh
+
+      - name: Build and validate http-client
+        run: |
+          cd plugins/http-client && ./build.sh && cd ../..
+          ./scripts/validate-plugin.sh plugins/http-client/target/release/http-client
+
+      - name: Build and validate hash-tool
+        run: |
+          cd plugins/hash-tool && ./build.sh && cd ../..
+          ./scripts/validate-plugin.sh plugins/hash-tool/hash-tool
+
+      - name: Build and validate base64-tool
+        run: |
+          cd plugins/base64-tool && ./build.sh && cd ../..
+          ./scripts/validate-plugin.sh plugins/base64-tool/base64-tool
+
+      - name: Build and validate regex-tester
+        run: |
+          cd plugins/regex-tester && ./build.sh && cd ../..
+          ./scripts/validate-plugin.sh plugins/regex-tester/bin/Release/net8.0/regex-tester
+
+  validate-template:
+    name: Validate Template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: |
+          chmod +x scripts/validate-plugin.sh
+          chmod +x template/run.sh
+
+      - name: Validate template
+        run: ./scripts/validate-plugin.sh template/run.sh

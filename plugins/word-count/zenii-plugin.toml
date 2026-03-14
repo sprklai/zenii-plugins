@@ -1,0 +1,15 @@
+[plugin]
+name = "word-count"
+version = "1.0.0"
+description = "Count words, characters, and lines in text"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "word-count"
+description = "Count words, characters, lines, sentences, and paragraphs in text"
+binary = "word-count.py"
+
+[[skills]]
+name = "writing-tips"
+file = "skills/writing-tips.md"

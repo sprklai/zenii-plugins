@@ -1,0 +1,11 @@
+[plugin]
+name = "color-converter"
+version = "1.0.0"
+description = "Convert colors between hex, RGB, HSL, and CSS named color formats"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "color-converter"
+description = "Convert colors between hex, RGB, HSL, and CSS named colors"
+binary = "color-converter.rb"

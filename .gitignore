@@ -1,2 +1,16 @@
 # Zenii Plugins - Plan/Spec (not shipped)
 plan.md
+
+# Build artifacts
+plugins/http-client/target/
+plugins/hash-tool/hash-tool
+plugins/base64-tool/base64-tool
+plugins/regex-tester/bin/
+plugins/regex-tester/obj/
+
+# Vendored dependencies (downloaded at build time)
+plugins/base64-tool/vendor/
+
+# OS files
+.DS_Store
+Thumbs.db

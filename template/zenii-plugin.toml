@@ -1,0 +1,11 @@
+[plugin]
+name = "my-plugin"
+version = "0.1.0"
+description = "Description of what your plugin does"
+author = "Your Name"
+license = "MIT"
+
+[[tools]]
+name = "my-tool"
+description = "What your tool does"
+binary = "run.sh"

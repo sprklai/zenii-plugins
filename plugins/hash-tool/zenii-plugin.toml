@@ -1,0 +1,14 @@
+[plugin]
+name = "hash-tool"
+version = "1.0.0"
+description = "Compute SHA-256, SHA-512, and MD5 hashes of text or files"
+author = "Zenii Team"
+license = "MIT"
+
+[[tools]]
+name = "hash-tool"
+description = "Compute cryptographic hashes (SHA-256, SHA-512, MD5) of text or files"
+binary = "hash-tool"
+
+[tools.permissions]
+filesystem = ["*"]
